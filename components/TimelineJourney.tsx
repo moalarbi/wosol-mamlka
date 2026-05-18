@@ -10,11 +10,11 @@ import { MILESTONES } from "@/lib/data";
  * Verbatim five delivery gates across the 6-week plan.
  */
 const MILESTONE_TONE = [
-  "bg-[#0B1F44]",
-  "bg-[#5B2BAD]",
-  "bg-[#0E8866]",
-  "bg-[#D87A2A]",
-  "bg-[#C73659]",
+  "bg-navy-deep",
+  "bg-navy-deep",
+  "bg-navy-deep",
+  "bg-navy-deep",
+  "bg-navy-deep",
 ];
 
 export function KeyMilestones() {
@@ -80,9 +80,9 @@ export function KeyMilestones() {
                 >
                   <span
                     aria-hidden
-                    className={`absolute left-2 top-7 w-14 h-14 flex items-center justify-center ${MILESTONE_TONE[i]} text-white`}
+                    className={`absolute left-6 top-6 w-12 h-12 flex items-center justify-center ${MILESTONE_TONE[i]} text-white rounded-sm`}
                   >
-                    <span className="font-en text-[22px] font-bold">{m.id}</span>
+                    <span className="font-en text-[18px] font-bold">{m.id}</span>
                   </span>
 
                   <div className="col-span-12 md:col-span-4">
