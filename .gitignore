@@ -1,0 +1,29 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Next.js
+.next
+out
+build
+dist
+
+# Production
+*.log
+*.tsbuildinfo
+next-env.d.ts
+
+# Misc
+.DS_Store
+*.pem
+.env*
+!.env.example
+
+# Vercel
+.vercel
+
+# IDE
+.vscode
+.idea

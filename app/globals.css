@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ────────────────────────────────────────────────────────────
+   WOSOL · MAMLKA — Design System Tokens
+   Source of truth: wosol-design-system-kit/design.md
+   ──────────────────────────────────────────────────────────── */
+
+:root {
+  --navy-deep:  #041026;
+  --navy-mid:   #16304E;
+  --navy-light: #1F466D;
+  --beige-warm: #EDE9E3;
+  --beige-sand: #D1C7BA;
+  --champagne:  #C4A875;
+  --white-soft: #F6F4F1;
+  --text-body:  #2a3a50;
+  --text-light: #6b7e92;
+  --border:     rgba(4, 16, 38, 0.10);
+  --border-soft: rgba(4, 16, 38, 0.06);
+  --overlay:    rgba(4, 16, 38, 0.04);
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--white-soft);
+  color: var(--navy-deep);
+}
+
+body {
+  font-family: 'Poppins', system-ui, sans-serif;
+  background-color: var(--white-soft);
+  color: var(--navy-deep);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--navy-deep);
+  color: var(--beige-warm);
+}
+
+.font-en {
+  font-family: 'Poppins', system-ui, sans-serif;
+}
+
+.font-ar {
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+
+/* ── Global geometric pattern background ─────────────────── */
+.pattern-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 0 L80 40 L40 80 L0 40Z' fill='none' stroke='%23041026' stroke-width='1'/%3E%3Cpath d='M40 20 L60 40 L40 60 L20 40Z' fill='none' stroke='%23041026' stroke-width='0.5'/%3E%3C/svg%3E");
+}
+
+/* ── Atmospheric champagne lighting (cinematic, restrained) ─ */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(80% 60% at 8% 12%, rgba(196, 168, 117, 0.05), transparent 60%),
+    radial-gradient(70% 50% at 92% 88%, rgba(31, 70, 109, 0.06), transparent 65%);
+}
+
+/* ── Editorial wrapper ───────────────────────────────────── */
+.editorial-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+@media (max-width: 860px) { .editorial-wrap { padding: 0 24px; } }
+@media (max-width: 560px) { .editorial-wrap { padding: 0 18px; } }
+
+/* ── Document-style section ──────────────────────────────── */
+.section-rhythm { padding: 120px 0; position: relative; z-index: 1; }
+@media (max-width: 860px) { .section-rhythm { padding: 88px 0; } }
+@media (max-width: 560px) { .section-rhythm { padding: 64px 0; } }
+
+/* ── Logo wordmark ───────────────────────────────────────── */
+.logo-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  direction: ltr;
+  text-align: center;
+  gap: 3px;
+}
+
+.logo-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.20em;
+  color: var(--navy-deep);
+  line-height: 1;
+}
+
+.logo-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--navy-light);
+}
+
+@media (max-width: 640px) {
+  .logo-name { font-size: 18px; }
+  .logo-sub  { font-size: 7px; }
+}
+
+/* ── Document label ──────────────────────────────────────── */
+.doc-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--navy-light);
+  display: inline-block;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--beige-sand);
+}
+
+/* ── Page / section titles ───────────────────────────────── */
+.page-title {
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 700;
+  color: var(--navy-deep);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+}
+
+.section-title {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 700;
+  color: var(--navy-deep);
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+}
+
+/* ── Hairline divider ────────────────────────────────────── */
+.hairline {
+  height: 1px;
+  background: var(--border);
+  width: 100%;
+}
+
+.hairline-sand {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--beige-sand), transparent);
+  width: 100%;
+}
+
+/* ── Scrollbar (luxury restraint) ─────────────────────────── */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--white-soft); }
+::-webkit-scrollbar-thumb {
+  background: var(--beige-sand);
+  border-radius: 0;
+  border: 3px solid var(--white-soft);
+}
+::-webkit-scrollbar-thumb:hover { background: var(--navy-light); }
+
+/* ── Focus rings ─────────────────────────────────────────── */
+:focus-visible {
+  outline: 1px solid var(--navy-light);
+  outline-offset: 3px;
+}
+
+/* ── Print friendliness for boardroom export ─────────────── */
+@media print {
+  .pattern-bg, .atmosphere { display: none; }
+  body { background: #fff; }
+}
+
+/* ── Reduced motion respect ──────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ── Helper for half-column grid (used in week breakdown) ── */
+.col-span-3\.5 { grid-column: span 3.5 / span 3.5; }
+.col-span-1\.5 { grid-column: span 1.5 / span 1.5; }
